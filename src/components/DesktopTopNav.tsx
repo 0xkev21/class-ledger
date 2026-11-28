@@ -1,3 +1,4 @@
+import { Dices } from 'lucide-react-native';
 import { useRouter, useSegments } from 'expo-router';
 import React from 'react';
 import {
@@ -13,8 +14,9 @@ import { useAppTheme, useTreasury } from '@/src/context/TreasuryContext';
 import { fonts } from '@/src/theme';
 import { Haptics } from '@/src/utils/haptics';
 import { BrandMark } from './BrandMark';
+import { NativeIcon } from './NativeIcon';
 
-type TabRouteKey = 'index' | 'fines' | 'roster' | 'reports' | 'settings';
+type TabRouteKey = 'index' | 'fines' | 'roster' | 'reports' | 'settings' | 'wheel';
 
 /**
  * Centered desktop navigation header matching .nav--centre and .cl-appbar on public/landing/.
@@ -28,7 +30,9 @@ export const DesktopTopNav: React.FC = () => {
 
   const tabsIdx = segments.indexOf('(tabs)');
   const activeTab: TabRouteKey =
-    ((tabsIdx >= 0 ? segments[tabsIdx + 1] : segments[0]) as TabRouteKey) || 'index';
+    segments[0] === 'wheel'
+      ? 'wheel'
+      : ((tabsIdx >= 0 ? segments[tabsIdx + 1] : segments[0]) as TabRouteKey) || 'index';
 
   const navItems: { key: TabRouteKey; label: string; href: string }[] = [
     { key: 'index', label: t.tabs.events, href: '/(tabs)' },
@@ -84,7 +88,7 @@ export const DesktopTopNav: React.FC = () => {
                 { color: palette.muted, fontFamily: fonts.mono },
               ]}
             >
-              v2.1.0
+              v2.2.0
             </Text>
           </View>
         </Pressable>
@@ -126,8 +130,44 @@ export const DesktopTopNav: React.FC = () => {
           })}
         </View>
 
-        {/* Right: Sync Indicator + Instant EN / မြန်မာ Toggle */}
+        {/* Right: Spin Wheel Quick-Launch + Sync Indicator + Instant EN / မြန်မာ Toggle */}
         <View style={styles.rightGroup}>
+          <TouchableOpacity
+            onPress={() => handleNavigate('/wheel', 'wheel')}
+            activeOpacity={0.78}
+            accessibilityRole="button"
+            accessibilityLabel={t.roster.spinWheel}
+            style={[
+              styles.wheelButton,
+              {
+                backgroundColor:
+                  activeTab === 'wheel' ? themeColor.surface : palette.surface,
+                borderColor:
+                  activeTab === 'wheel' ? themeColor.border : palette.line,
+              },
+            ]}
+          >
+            <NativeIcon
+              sfSymbol="dice.fill"
+              materialName="casino"
+              FallbackIcon={Dices}
+              size={14}
+              color={activeTab === 'wheel' ? themeColor.primary : palette.subtle}
+            />
+            <Text
+              numberOfLines={1}
+              style={[
+                styles.wheelButtonText,
+                {
+                  color: activeTab === 'wheel' ? themeColor.primary : palette.ink,
+                  fontFamily: activeTab === 'wheel' ? fonts.semibold : fonts.medium,
+                },
+              ]}
+            >
+              {t.roster.spinWheel}
+            </Text>
+          </TouchableOpacity>
+
           <TouchableOpacity
             onPress={() => handleNavigate('/(tabs)/settings', 'settings')}
             activeOpacity={0.75}
@@ -291,6 +331,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
+  },
+  wheelButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 8,
+    borderWidth: 1,
+    gap: 6,
+    ...(Platform.OS === 'web' ? ({ cursor: 'pointer' } as any) : {}),
+  },
+  wheelButtonText: {
+    fontSize: 12,
   },
   statusPill: {
     flexDirection: 'row',

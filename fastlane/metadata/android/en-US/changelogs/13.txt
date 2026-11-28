@@ -1,0 +1,5 @@
+v2.2.0 Release:
+- Added Spin Wheel random student picker launched from Roster and Desktop nav
+- Absent-student exclusion, toggleable remove-after-pick, shuffle, and round reset
+- Local-only pick history persistence across restarts with haptic ticks and winner reveal
+- Full English and Burmese (Myanmar) localization

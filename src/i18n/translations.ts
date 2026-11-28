@@ -143,6 +143,46 @@ export interface Translations {
     rollNumber: string;
     noRoll: string;
     noPhone: string;
+    spinWheel: string;
+  };
+  wheel: {
+    title: string;
+    subtitle: string;
+    spin: string;
+    spinning: string;
+    shuffle: string;
+    resetRound: string;
+    removeAfterPick: string;
+    removeAfterPickDesc: string;
+    remainingCount: (active: number, total: number) => string;
+    participantsTab: (present: number, total: number) => string;
+    historyTab: (count: number) => string;
+    participantsTitle: string;
+    participantsSub: string;
+    selectAll: string;
+    clearAll: string;
+    alreadyPicked: string;
+    absent: string;
+    selectedLabel: string;
+    spinAgain: string;
+    resetAndSpin: string;
+    roundCompleteTitle: string;
+    roundCompleteDesc: string;
+    allExcludedTitle: string;
+    allExcludedDesc: string;
+    noRosterTitle: string;
+    noRosterDesc: string;
+    goToRoster: string;
+    historyEmptyTitle: string;
+    historyEmptyDesc: string;
+    clearHistory: string;
+    clearHistoryTitle: string;
+    clearHistoryMsg: string;
+    historyClearedToast: string;
+    roundResetToast: string;
+    shuffledToast: string;
+    lastPicked: string;
+    removedFromWheelNote: (remaining: number) => string;
   };
   reports: {
     title: string;
@@ -456,6 +496,49 @@ export const translations: Record<AppLanguage, Translations> = {
       rollNumber: 'ခုံနံပါတ်',
       noRoll: 'ခုံနံပါတ်မရှိ',
       noPhone: 'ဖုန်းမရှိ',
+      spinWheel: 'မဲနှိုက်ဘီး',
+    },
+    wheel: {
+      title: 'ကျောင်းသား မဲနှိုက်ဘီး',
+      subtitle: 'မေးခွန်းမေးရန် ကျောင်းသားကို ကျပန်းရွေးချယ်ပါ',
+      spin: 'လှည့်မည်',
+      spinning: 'လှည့်နေသည်...',
+      shuffle: 'နေရာရွှေ့မည်',
+      resetRound: 'အစမှပြန်စမည်',
+      removeAfterPick: 'ရွေးပြီးသား ဖယ်ထားမည်',
+      removeAfterPickDesc: 'မေးပြီးသော ကျောင်းသားများကို နောက်တစ်ကြိမ် မကျစေရန် ဖယ်ထုတ်ထားမည်',
+      remainingCount: (active, total) => `ဘီးပေါ်တွင် ${active} / ${total} ဦး`,
+      participantsTab: (present, total) => `ကျောင်းသား (${present}/${total})`,
+      historyTab: (count) => `မှတ်တမ်း (${count})`,
+      participantsTitle: 'ပါဝင်မည့် ကျောင်းသားများ',
+      participantsSub: 'ကျောင်းပျက်သူများကို အမှန်ခြစ်ဖြုတ်ထားနိုင်ပါသည်',
+      selectAll: 'အားလုံးထည့်မည်',
+      clearAll: 'အားလုံးဖြုတ်မည်',
+      alreadyPicked: 'မေးပြီး',
+      absent: 'ပျက်ကွက်',
+      selectedLabel: 'ရွေးချယ်ခံရသော ကျောင်းသား',
+      spinAgain: 'ထပ်လှည့်မည်',
+      resetAndSpin: 'အစမှပြန်စပြီး လှည့်မည်',
+      roundCompleteTitle: 'ကျောင်းသားအားလုံး မေးပြီးပါပြီ',
+      roundCompleteDesc: 'ပါဝင်သူအားလုံးကို ရွေးချယ်ပြီးဖြစ်ပါသည်။ နောက်တစ်ပတ် ထပ်လှည့်ရန် အစမှပြန်စပါ။',
+      allExcludedTitle: 'ပါဝင်မည့် ကျောင်းသား မရှိပါ',
+      allExcludedDesc: 'မဲနှိုက်ဘီးပေါ်တွင် ထည့်သွင်းရန် အနည်းဆုံး ကျောင်းသား ၁ ဦး ရွေးချယ်ပါ။',
+      noRosterTitle: 'ကျောင်းသားစာရင်း မရှိသေးပါ',
+      noRosterDesc: 'မဲနှိုက်ဘီး အသုံးပြုရန် ကျောင်းသားစာရင်းတွင် ဦးစွာ ထည့်သွင်းပေးပါ။',
+      goToRoster: 'စာရင်းသို့ သွားမည်',
+      historyEmptyTitle: 'မဲနှိုက်မှတ်တမ်း မရှိသေးပါ',
+      historyEmptyDesc: 'ကျောင်းသားတစ်ဦး ရွေးချယ်ပြီးပါက ဤနေရာတွင် မှတ်တမ်းပေါ်လာပါမည်။',
+      clearHistory: 'မှတ်တမ်းရှင်းမည်',
+      clearHistoryTitle: 'မှတ်တမ်း ရှင်းလင်းမည်',
+      clearHistoryMsg: 'မဲနှိုက်ထားသော မှတ်တမ်းအားလုံးကို ဖျက်ရန် သေချာပါသလား?',
+      historyClearedToast: 'မဲနှိုက်မှတ်တမ်း ရှင်းလင်းပြီးပါပြီ',
+      roundResetToast: 'ပါဝင်သူအားလုံး ဘီးပေါ်သို့ ပြန်ထည့်ပြီးပါပြီ',
+      shuffledToast: 'ကျောင်းသားစီစဉ်မှု ကျပန်းပြောင်းပြီးပါပြီ',
+      lastPicked: 'နောက်ဆုံးရွေးချယ်ခံရသူ',
+      removedFromWheelNote: (remaining) =>
+        remaining > 0
+          ? `ဘီးပေါ်မှ ဖယ်ရှားပြီးပါပြီ (${remaining} ဦး ကျန်သေးသည်)`
+          : 'ဤအပတ်အတွက် နောက်ဆုံးကျောင်းသား ဖြစ်ပါသည်',
     },
     reports: {
       title: 'အစီရင်ခံစာများ',
@@ -767,6 +850,49 @@ export const translations: Record<AppLanguage, Translations> = {
       rollNumber: 'Roll',
       noRoll: 'No roll',
       noPhone: 'No phone',
+      spinWheel: 'Spin Wheel',
+    },
+    wheel: {
+      title: 'Spin Wheel',
+      subtitle: 'Randomly pick a student to answer questions',
+      spin: 'Spin',
+      spinning: 'Spinning...',
+      shuffle: 'Shuffle',
+      resetRound: 'Reset Round',
+      removeAfterPick: 'Remove after pick',
+      removeAfterPickDesc: 'Hide picked students from the wheel until you reset',
+      remainingCount: (active, total) => `${active} / ${total} on wheel`,
+      participantsTab: (present, total) => `Students (${present}/${total})`,
+      historyTab: (count) => `History (${count})`,
+      participantsTitle: 'Participants',
+      participantsSub: 'Uncheck absent students to exclude them from spinning',
+      selectAll: 'Include All',
+      clearAll: 'Exclude All',
+      alreadyPicked: 'Picked',
+      absent: 'Absent',
+      selectedLabel: 'Selected Student',
+      spinAgain: 'Spin Again',
+      resetAndSpin: 'Reset & Spin',
+      roundCompleteTitle: 'Everyone has been picked',
+      roundCompleteDesc: 'All present students were selected this round. Reset to start a fresh round.',
+      allExcludedTitle: 'No students selected',
+      allExcludedDesc: 'Check at least one present student to put them on the wheel.',
+      noRosterTitle: 'No students in roster',
+      noRosterDesc: 'Add students to your class roster first before spinning the wheel.',
+      goToRoster: 'Go to Roster',
+      historyEmptyTitle: 'No picks yet',
+      historyEmptyDesc: 'Spin the wheel to start recording picked students.',
+      clearHistory: 'Clear History',
+      clearHistoryTitle: 'Clear Pick History',
+      clearHistoryMsg: 'Are you sure you want to clear all saved wheel pick history?',
+      historyClearedToast: 'Pick history cleared',
+      roundResetToast: 'All present students restored to the wheel',
+      shuffledToast: 'Wheel order shuffled',
+      lastPicked: 'Last Picked',
+      removedFromWheelNote: (remaining) =>
+        remaining > 0
+          ? `Removed from wheel • ${remaining} remaining`
+          : 'Final student picked for this round',
     },
     reports: {
       title: 'Reports',

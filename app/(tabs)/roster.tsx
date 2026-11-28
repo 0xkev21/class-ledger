@@ -1,4 +1,5 @@
-import { BookOpen, Edit2, Phone, Plus, Trash2, Users } from 'lucide-react-native';
+import { BookOpen, Dices, Edit2, Phone, Plus, Trash2, Users } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Alert,
@@ -46,6 +47,7 @@ export default function RosterScreen() {
     t,
   } = useTreasury();
   const { themeColor, palette } = useAppTheme();
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const isWeb = Platform.OS === 'web';
@@ -471,45 +473,83 @@ export default function RosterScreen() {
               </Text>
             </View>
 
-            {isDesktop ? (
+            <View style={styles.headerActions}>
               <TouchableOpacity
-                onPress={openPrimaryCreate}
-                activeOpacity={0.85}
+                onPress={() => {
+                  Haptics.selectionAsync();
+                  router.push('/wheel' as any);
+                }}
+                activeOpacity={0.8}
                 accessibilityRole="button"
-                accessibilityLabel={
-                  segment === 'students'
-                    ? t.roster.addStudent
-                    : t.roster.addSubject
-                }
+                accessibilityLabel={t.roster.spinWheel}
                 style={[
-                  styles.primaryActionBtn,
+                  styles.wheelLaunchBtn,
                   {
-                    backgroundColor: themeColor.primary,
+                    backgroundColor: themeColor.surface,
+                    borderColor: themeColor.border,
                   },
                 ]}
               >
                 <NativeIcon
-                  sfSymbol="plus"
-                  materialName="add"
-                  FallbackIcon={Plus}
+                  sfSymbol="dice.fill"
+                  materialName="casino"
+                  FallbackIcon={Dices}
                   size={16}
-                  color={themeColor.onPrimary}
+                  color={themeColor.text}
                 />
                 <Text
                   style={[
-                    styles.primaryActionText,
+                    styles.wheelLaunchText,
                     {
-                      color: themeColor.onPrimary,
+                      color: themeColor.text,
                       fontFamily: fonts.semibold,
                     },
                   ]}
                 >
-                  {segment === 'students'
-                    ? t.roster.addStudent
-                    : t.roster.addSubject}
+                  {t.roster.spinWheel}
                 </Text>
               </TouchableOpacity>
-            ) : null}
+
+              {isDesktop ? (
+                <TouchableOpacity
+                  onPress={openPrimaryCreate}
+                  activeOpacity={0.85}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    segment === 'students'
+                      ? t.roster.addStudent
+                      : t.roster.addSubject
+                  }
+                  style={[
+                    styles.primaryActionBtn,
+                    {
+                      backgroundColor: themeColor.primary,
+                    },
+                  ]}
+                >
+                  <NativeIcon
+                    sfSymbol="plus"
+                    materialName="add"
+                    FallbackIcon={Plus}
+                    size={16}
+                    color={themeColor.onPrimary}
+                  />
+                  <Text
+                    style={[
+                      styles.primaryActionText,
+                      {
+                        color: themeColor.onPrimary,
+                        fontFamily: fonts.semibold,
+                      },
+                    ]}
+                  >
+                    {segment === 'students'
+                      ? t.roster.addStudent
+                      : t.roster.addSubject}
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
+            </View>
           </View>
 
           {/* Toolbar: Segmented Control & SearchBar */}
@@ -698,6 +738,27 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     flexShrink: 0,
     ...(Platform.OS === 'web' ? ({ cursor: 'pointer' } as any) : {}),
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    flexShrink: 0,
+  },
+  wheelLaunchBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderRadius: 12,
+    borderCurve: 'continuous',
+    borderWidth: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    flexShrink: 0,
+    ...(Platform.OS === 'web' ? ({ cursor: 'pointer' } as any) : {}),
+  },
+  wheelLaunchText: {
+    fontSize: 13,
   },
   primaryActionText: {
     fontSize: 13,

@@ -99,3 +99,18 @@ export interface EventStat {
   totalPaidCount: number;
   totalUnpaidCount: number;
 }
+
+export interface WheelPickRecord {
+  id: string;
+  studentId: string;
+  studentName: string;
+  rollNumber?: string;
+  pickedAt: string;
+}
+
+export interface WheelPersistedState {
+  removeAfterPick: boolean;
+  excludedStudentIds: string[];
+  removedStudentIds: string[];
+  history: WheelPickRecord[];
+}
